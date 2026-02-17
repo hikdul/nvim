@@ -22,3 +22,15 @@ vim.keymap.set("n", "<C-l>", "10l", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-h>", "10h", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-j>", "10j", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-k>", "10k", { noremap = true, silent = true })
+
+-- ########################
+-- Debug commans
+-- ########################
+vim.keymap.set("n", " db"  ":DapToggleBreakpoint",{ noremap = true, silent = true }) -- crear el break point
+vim.keymap.set("n", "<C-F5>", ":lua require('dap').continue()<CR>") 
+
+--:lua require('dap').toggle_breakpoint()
+--:lua require('dap').step_over()
+--:lua require('dap').step_into()
+--:lua require('dap').step_out()
+--:lua require('dap').terminate()

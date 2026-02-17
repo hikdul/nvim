@@ -12,12 +12,13 @@ return {
 			  alt = { "fix", "fixme", "bug", "fixit", "issue", "error", "detalle","FIXME", "BUG", "FIXIT", "ISSUE", "ERROR", "DETALLE" }, -- a set of other keywords that all map to this FIX keywords
 			  -- signs = false, -- configure signs for some keywords individually
 		  },
-		  TODO = { icon = " ", color = "#a459c2", alt ={"todo", "tarea", "task", "TAREA", "TASK" }},
-		  HACK = { icon = " ", color = "#64b07a", alt ={"hack", "truco", "TRUCO"} },
-		  WARN = { icon = " ", color = "warning", alt = { "WARNING","warning", "warn"  } },
-		  PERF = { icon = " ", color = "#cfb270", alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE","optim", "performance", "optimize", "perf" } },
-		  NOTE = { icon = " ", color = "#edeae1", alt = { "INFO", "note", "info" } },
-		  TEST = { icon = "⏲ ", color = "#c73e7b", alt = { "TESTING", "PASSED", "FAILED", "test", "testing", "passed", "failed" } },
+		  TODO = { icon = "○ ", color = "#a459c2", alt ={"todo", "tarea", "task", "TAREA", "TASK" }},
+		  HACK = { icon = " ", color = "#64b07a", alt ={"hack", "truco", "TRUCO"} },
+		  WARN = { icon = "☣ ", color = "warning", alt = { "WARNING","warning", "warn"  } },
+		  PERF = { icon = "✘ ", color = "#cfb270", alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE","optim", "performance", "optimize", "perf" } },
+		  NOTE = { icon = " ", color = "#edeae1", alt = { "INFO", "note", "info" } },
+		  TEST = { icon = "☠ ", color = "#c73e7b", alt = { "TESTING", "PASSED", "FAILED", "test", "testing", "passed", "failed" } },
+		  DUDE = { icon = "★ ", color = "#a84343", alt = { "dude", "pregunta", "question", "wtf" , "PREGUNTA", "QUESTION", "WTF"} },
 	  },
 	  gui_style = {
 		  fg = "NONE", -- The gui style to use for the fg highlight group.
@@ -48,7 +49,7 @@ return {
 		  info = { "DiagnosticInfo", "#2563EB" },
 		  hint = { "DiagnosticHint", "#10B981" },
 		  default = { "Identifier", "#7C3AED" },
-		  test = { "Identifier", "#FF00FF" }
+		  test = { "Identifier", "#FF00FF" },
 	  },
 	  search = {
 		  command = "rg",
