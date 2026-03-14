@@ -1,0 +1,144 @@
+-- =============================================================================
+-- DAP Highlights con colores Gruvbox
+-- Archivo: lua/config/dap-highlights.lua
+-- =============================================================================
+-- Llama este archivo desde tu init.lua o desde el callback ColorScheme:
+--
+--   vim.api.nvim_create_autocmd("ColorScheme", {
+--     pattern = "*",
+--     callback = function() require("config.dap-highlights") end,
+--   })
+--
+-- O agrégalo directamente al final de tu config de colorscheme.
+-- =============================================================================
+
+local M = {}
+
+-- Paleta Gruvbox (dark, contraste medio)
+-- Referencia: https://github.com/morhetz/gruvbox
+local g = {
+  -- Backgrounds
+  bg0_hard  = "#1d2021",
+  bg0       = "#282828",
+  bg0_soft  = "#32302f",
+  bg1       = "#3c3836",
+  bg2       = "#504945",
+  bg3       = "#665c54",
+  bg4       = "#7c6f64",
+
+  -- Foregrounds
+  fg0       = "#fbf1c7",
+  fg1       = "#ebdbb2",
+  fg2       = "#d5c4a1",
+  fg3       = "#bdae93",
+  fg4       = "#a89984",
+
+  -- Colores vivos (bright)
+  red       = "#fb4934",
+  green     = "#b8bb26",
+  yellow    = "#fabd2f",
+  blue      = "#83a598",
+  purple    = "#d3869b",
+  aqua      = "#8ec07c",
+  orange    = "#fe8019",
+
+  -- Colores neutros (normal)
+  red_n     = "#cc241d",
+  green_n   = "#98971a",
+  yellow_n  = "#d79921",
+  blue_n    = "#458588",
+  purple_n  = "#b16286",
+  aqua_n    = "#689d6a",
+  orange_n  = "#d65d0e",
+}
+
+function M.setup()
+  local hl = vim.api.nvim_set_hl
+
+  -- -----------------------------------------------------------------------
+  -- BREAKPOINTS
+  -- -----------------------------------------------------------------------
+  hl(0, "DapBreakpoint",          { fg = g.red,    bg = g.bg0 })     -- breakpoint normal
+  hl(0, "DapBreakpointCondition", { fg = g.orange, bg = g.bg0 })     -- breakpoint condicional
+  hl(0, "DapBreakpointRejected",  { fg = g.bg4,    bg = g.bg0 })     -- breakpoint rechazado/inválido
+  hl(0, "DapLogPoint",            { fg = g.blue,   bg = g.bg0 })     -- logpoint
+
+  -- -----------------------------------------------------------------------
+  -- LÍNEA DE EJECUCIÓN ACTUAL (stopped)
+  -- -----------------------------------------------------------------------
+  hl(0, "DapStopped",             { fg = g.yellow, bg = g.bg1, bold = true })
+  hl(0, "DapStoppedLine",         { bg = g.bg1 })                    -- resalta toda la línea
+
+  -- -----------------------------------------------------------------------
+  -- VIRTUAL TEXT (nvim-dap-virtual-text)
+  -- -----------------------------------------------------------------------
+  hl(0, "NvimDapVirtualText",         { fg = g.aqua,   italic = true })
+  hl(0, "NvimDapVirtualTextChanged",  { fg = g.orange, italic = true, bold = true }) -- variable cambió
+  hl(0, "NvimDapVirtualTextError",    { fg = g.red,    italic = true })
+  hl(0, "NvimDapVirtualTextSpecial",  { fg = g.purple, italic = true })
+
+  -- -----------------------------------------------------------------------
+  -- DAP UI — bordes y fondos de los paneles
+  -- -----------------------------------------------------------------------
+  hl(0, "DapUIScope",             { fg = g.aqua,   bold = true })    -- título "Scopes"
+  hl(0, "DapUIType",              { fg = g.blue })                    -- tipo de variable
+  hl(0, "DapUIValue",             { fg = g.fg1 })                    -- valor
+  hl(0, "DapUIVariable",          { fg = g.fg1 })                    -- nombre variable
+  hl(0, "DapUIModifiedValue",     { fg = g.orange, bold = true })    -- valor que cambió
+  hl(0, "DapUIDecoration",        { fg = g.aqua })                   -- íconos ▾ ▸
+  hl(0, "DapUIThread",            { fg = g.green,  bold = true })    -- hilo
+  hl(0, "DapUIStoppedThread",     { fg = g.yellow, bold = true })    -- hilo detenido
+  hl(0, "DapUIFrameName",         { fg = g.fg1 })                    -- nombre de frame
+  hl(0, "DapUISource",            { fg = g.purple })                 -- archivo fuente
+  hl(0, "DapUILineNumber",        { fg = g.yellow })                 -- número de línea
+  hl(0, "DapUIFloatBorder",       { fg = g.bg4 })                    -- borde ventana flotante
+  hl(0, "DapUIFloatNormal",       { bg = g.bg0_soft })               -- fondo ventana flotante
+  hl(0, "DapUIWatchesEmpty",      { fg = g.red })                    -- "no watches" vacío
+  hl(0, "DapUIWatchesValue",      { fg = g.green })                  -- valor de watch
+  hl(0, "DapUIWatchesError",      { fg = g.red })                    -- error en watch
+  hl(0, "DapUIBreakpointsPath",   { fg = g.aqua })                   -- ruta del breakpoint
+  hl(0, "DapUIBreakpointsInfo",   { fg = g.green })                  -- info del breakpoint
+  hl(0, "DapUIBreakpointsCurrentLine", { fg = g.yellow, bold = true })
+  hl(0, "DapUIBreakpointsLine",   { fg = g.yellow })
+  hl(0, "DapUIBreakpointsDisabledLine", { fg = g.bg4 })              -- breakpoint desactivado
+
+  -- -----------------------------------------------------------------------
+  -- ÍCONOS en el gutter (signcolumn)
+  -- Requiere que tengas definidos los signs de DAP:
+  --   vim.fn.sign_define(...)
+  -- -----------------------------------------------------------------------
+  vim.fn.sign_define("DapBreakpoint", {
+    text   = "●",
+    texthl = "DapBreakpoint",
+    linehl = "",
+    numhl  = "DapBreakpoint",
+  })
+  vim.fn.sign_define("DapBreakpointCondition", {
+    text   = "◆",
+    texthl = "DapBreakpointCondition",
+    linehl = "",
+    numhl  = "DapBreakpointCondition",
+  })
+  vim.fn.sign_define("DapBreakpointRejected", {
+    text   = "○",
+    texthl = "DapBreakpointRejected",
+    linehl = "",
+    numhl  = "DapBreakpointRejected",
+  })
+  vim.fn.sign_define("DapLogPoint", {
+    text   = "◇",
+    texthl = "DapLogPoint",
+    linehl = "",
+    numhl  = "DapLogPoint",
+  })
+  vim.fn.sign_define("DapStopped", {
+    text   = "▶",
+    texthl = "DapStopped",
+    linehl = "DapStoppedLine",
+    numhl  = "DapStopped",
+  })
+end
+
+M.setup()
+
+return M

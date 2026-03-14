@@ -1,0 +1,155 @@
+-- =============================================================================
+-- DAP (Debug Adapter Protocol) — configuración principal
+-- Archivo: lua/plugins/dap.lua
+-- =============================================================================
+
+
+  return {
+    "mfussenegger/nvim-dap",
+    dependencies = {
+      "rcarriga/nvim-dap-ui",         -- UI con paneles
+      "nvim-neotest/nvim-nio",        -- requerido por dap-ui
+      "theHamsta/nvim-dap-virtual-text", -- variables inline en el código
+      "williamboman/mason.nvim",      -- para instalar adapters fácilmente
+    },
+    config = function()
+      local dap = require("dap")
+      local dapui = require("dapui")
+
+      -- -----------------------------------------------------------------------
+      -- LAYOUT: editor izquierda, datos derecha, consola abajo
+      -- -----------------------------------------------------------------------
+      require("dapui").setup({
+        icons = { expanded = "▾", collapsed = "▸", current_frame = "▶" },
+
+        mappings = {
+          expand = { "<CR>", "<2-LeftMouse>" },
+          open = "o",
+          remove = "d",
+          edit = "e",
+          repl = "r",
+          toggle = "t",
+        },
+
+        -- Layout principal
+        layouts = {
+          -- Panel DERECHO: Variables, Watches, Call Stack, Breakpoints
+          {
+            elements = {
+              { id = "scopes",      size = 0.30 }, -- Variables locales
+              { id = "watches",     size = 0.20 }, -- Expresiones a vigilar
+              { id = "stacks",      size = 0.30 }, -- Call stack
+              { id = "breakpoints", size = 0.20 }, -- Lista de breakpoints
+            },
+            size = 0.35,          -- 35% del ancho total de la ventana
+            position = "right",
+          },
+          -- Panel INFERIOR: consola de salida + REPL
+          {
+            elements = {
+              { id = "repl",    size = 0.5 },
+              { id = "console", size = 0.5 },
+            },
+            size = 12,            -- 12 líneas de alto
+            position = "bottom",
+          },
+        },
+
+        controls = {
+          enabled = true,
+          element = "repl",       -- los controles aparecen en la barra del REPL
+          icons = {
+            pause          = "",
+            play           = "",
+            step_into      = "",
+            step_over      = "",
+            step_out       = "",
+            step_back      = "",
+            run_last       = "↺",
+            terminate      = "□",
+            disconnect     = "⏏",
+          },
+        },
+
+        floating = {
+          max_height  = 0.9,
+          max_width   = 0.5,
+          border      = "rounded",
+          mappings    = { close = { "q", "<Esc>" } },
+        },
+
+        render = {
+          indent    = 2,
+          max_value_lines = 100,
+        },
+      })
+
+      -- -----------------------------------------------------------------------
+      -- ABRIR / CERRAR UI automáticamente al iniciar/terminar debug
+      -- -----------------------------------------------------------------------
+      dap.listeners.after.event_initialized["dapui_config"] = function()
+        dapui.open()
+      end
+      dap.listeners.before.event_terminated["dapui_config"] = function()
+        dapui.close()
+      end
+      dap.listeners.before.event_exited["dapui_config"] = function()
+        dapui.close()
+      end
+
+      -- -----------------------------------------------------------------------
+      -- VIRTUAL TEXT: muestra valores de variables inline en el código
+      -- -----------------------------------------------------------------------
+      require("nvim-dap-virtual-text").setup({
+        enabled                     = true,
+        enabled_commands            = true,
+        highlight_changed_variables = true,
+        highlight_new_as_changed    = false,
+        show_stop_reason            = true,
+        commented                   = false,
+        only_first_definition       = true,
+        all_references              = false,
+        display_callback            = function(variable, buf, stackframe, node, options)
+          if options.virt_text_pos == "inline" then
+            return " = " .. variable.value
+          else
+            return variable.name .. " = " .. variable.value
+          end
+        end,
+        virt_text_pos = vim.fn.has("nvim-0.10") == 1 and "inline" or "eol",
+      })
+
+      -- -----------------------------------------------------------------------
+      -- KEYMAPS de debug
+      -- -----------------------------------------------------------------------
+      local map = vim.keymap.set
+      local opts = { noremap = true, silent = true }
+
+      -- Controles básicos
+      map("n", "<F5>",       dap.continue,          vim.tbl_extend("force", opts, { desc = "DAP: Continue" }))
+      map("n", "<F10>",      dap.step_over,         vim.tbl_extend("force", opts, { desc = "DAP: Step Over" }))
+      map("n", "<F11>",      dap.step_into,         vim.tbl_extend("force", opts, { desc = "DAP: Step Into" }))
+      map("n", "<F12>",      dap.step_out,          vim.tbl_extend("force", opts, { desc = "DAP: Step Out" }))
+      map("n", "<leader>db", dap.toggle_breakpoint, vim.tbl_extend("force", opts, { desc = "DAP: Toggle Breakpoint" }))
+      map("n", "<leader>dB", function()
+        dap.set_breakpoint(vim.fn.input("Condición del breakpoint: "))
+      end, vim.tbl_extend("force", opts, { desc = "DAP: Breakpoint condicional" }))
+
+      -- UI
+      map("n", "<leader>du", dapui.toggle,          vim.tbl_extend("force", opts, { desc = "DAP: Toggle UI" }))
+      map("n", "<leader>dr", dap.repl.open,         vim.tbl_extend("force", opts, { desc = "DAP: Abrir REPL" }))
+      map("n", "<leader>dl", dap.run_last,          vim.tbl_extend("force", opts, { desc = "DAP: Re-ejecutar último" }))
+      map("n", "<leader>dt", dap.terminate,         vim.tbl_extend("force", opts, { desc = "DAP: Terminar sesión" }))
+
+      -- Hover: ver valor de variable bajo el cursor
+      map({ "n", "v" }, "<leader>dh", function()
+        require("dap.ui.widgets").hover()
+      end, vim.tbl_extend("force", opts, { desc = "DAP: Hover variable" }))
+
+      -- Preview flotante
+      map({ "n", "v" }, "<leader>dp", function()
+        require("dap.ui.widgets").preview()
+      end, vim.tbl_extend("force", opts, { desc = "DAP: Preview" }))
+    end,
+  }
+

@@ -27,9 +27,15 @@ vim.keymap.set("n", "<C-k>", "10k", { noremap = true, silent = true })
 -- Debug commans
 -- ########################
 -- crear el break point
-vim.keymap.set("n", " bb"  ":DapToggleBreakpoint", { noremap = true, silent = true }) 
+vim.keymap.set("n", " bb",  ":DapToggleBreakpoint<CR>", { noremap = true, silent = true }) 
 -- Para que inicie el DebugServer
 vim.keymap.set("n", "<C-F5>", ":DapContinue<CR>") 
+
+vim.keymap.set("n", "<F10>", ":DapStepOver<CR>") 
+vim.keymap.set("n", "<F11>", ":DapStepInto<CR>") 
+vim.keymap.set("n", "<F12>", ":DapStepOut<CR>") 
+vim.keymap.set("n", "< du>", ":DapToggle<CR>") 
+vim.keymap.set("n", "< dt>", ":DapTerminate<CR>") 
 
 --:lua require('dap').toggle_breakpoint()
 --:lua require('dap').step_over()
