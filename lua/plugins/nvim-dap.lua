@@ -11,35 +11,6 @@ return {
       local dap    = require("dap")
       local dapui  = require("dapui")
 
-      -- ============================================================
-      -- LAYOUT
-      -- Editor a la izquierda, datos a la derecha, consola abajo
-      -- ============================================================
-	  dapui.setup({
-		  layouts = {
-			  {
-				  position = "right",
-				  size = 40,
-				  elements = {
-					  { id = "scopes",      size = 0.30 },
-					  { id = "watches",     size = 0.20 },
-					  { id = "stacks",      size = 0.30 },
-					  { id = "breakpoints", size = 0.20 },
-				  },
-			  },
-			  {
-				  position = "bottom",
-				  size = 12,
-				  elements = {
-					  { id = "repl",    size = 0.5 },
-					  { id = "console", size = 0.5 },
-				  },
-			  },
-		  },
-		  floating = { border = "rounded" },
-		  render = { indent = 1 },
-	  })
-
 	  -- ============================================================
 	  -- Abrir/cerrar UI automáticamente con el debug
 	  -- ============================================================
@@ -57,5 +28,5 @@ return {
 		  dapui.close()
 	  end
 
-  end,
+  end
 }

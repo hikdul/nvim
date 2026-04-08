@@ -4,7 +4,8 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter
 -- ####################################
 
-return {
+--[[
+retun {
 	"nvim-treesitter/nvim-treesitter",
 	branch = 'master',
 	lazy = false,
@@ -45,3 +46,4 @@ return {
 		}
 	end,
 }
+]]--
