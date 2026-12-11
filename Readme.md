@@ -4,6 +4,17 @@
 
 # Neovim
 
+## Instalacion automatica (un solo comando)
+
+```bash
+git clone <este-repo> ~/.config/nvim
+~/.config/nvim/Scripts/install.sh            # instala todo
+~/.config/nvim/Scripts/install.sh --no-dotnet  # sin .NET / netcoredbg
+~/.config/nvim/Scripts/install.sh --no-system  # solo plugins, Mason y Treesitter
+```
+
+Instala paquetes del sistema (pacman/yay), los SDKs de dotnet de abajo, netcoredbg, EasyDotnet, los plugins (`:Lazy sync`), los LSP de Mason y los parsers de Treesitter.
+
 esta es la configuracion general; se debe de tener en cuenta que con `:Mazon` se debe de instalar los siguientes elementos para que todo corra perfetamente
 
 Installed:

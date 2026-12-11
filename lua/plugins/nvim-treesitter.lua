@@ -47,3 +47,6 @@ retun {
 	end,
 }
 ]]--
+
+-- Desactivado por ahora: lazy.nvim exige que cada spec devuelva una tabla
+return {}
